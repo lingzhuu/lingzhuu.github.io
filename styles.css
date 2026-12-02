@@ -632,8 +632,40 @@ button {
   line-height: 1.7;
 }
 
-.abstract-toggle.open {
+.abstract-toggle.open,
+.bibtex-toggle.open {
   color: #a64a4a;
+}
+
+.pub-bibtex {
+  position: relative;
+  margin-top: 16px;
+  border: 1px solid #eadfd9;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.64);
+  padding: 16px 18px;
+}
+
+.pub-bibtex pre {
+  margin: 0;
+  color: #594945;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 1px solid #eadfd9;
+  border-radius: 8px;
+  background: #fff;
+  color: #6d5f5a;
+  font-size: 12px;
+  padding: 3px 10px;
+  cursor: pointer;
 }
 
 .citation-pill {

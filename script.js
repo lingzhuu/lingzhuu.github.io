@@ -142,3 +142,31 @@ document.querySelectorAll(".abstract-toggle").forEach((toggle) => {
     });
   });
 })();
+
+// ===== BibTeX toggle and copy on publication cards =====
+document.querySelectorAll(".bibtex-toggle").forEach((toggle) => {
+  toggle.addEventListener("click", (event) => {
+    event.preventDefault();
+    const card = toggle.closest(".pub-card");
+    const box = card && card.querySelector(".pub-bibtex");
+    if (!box) return;
+    const open = box.hasAttribute("hidden");
+    if (open) {
+      box.removeAttribute("hidden");
+    } else {
+      box.setAttribute("hidden", "");
+    }
+    toggle.classList.toggle("open", open);
+  });
+});
+
+document.querySelectorAll(".bibtex-copy").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const pre = btn.parentElement.querySelector("pre");
+    if (!pre || !navigator.clipboard) return;
+    navigator.clipboard.writeText(pre.textContent).then(() => {
+      btn.textContent = "Copied";
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    });
+  });
+});
