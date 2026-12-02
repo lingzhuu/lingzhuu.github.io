@@ -400,6 +400,10 @@ button {
   scroll-margin-top: 50px;
 }
 
+.publications-page {
+  padding-top: 32px;
+}
+
 #home,
 #tools,
 #about,
